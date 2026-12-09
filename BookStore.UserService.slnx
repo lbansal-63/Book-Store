@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/BookStore.UserService.API/BookStore.UserService.API.csproj" />
+  <Project Path="src/BookStore.UserService.Application/BookStore.UserService.Application.csproj" />
+  <Project Path="src/BookStore.UserService.Domain/BookStore.UserService.Domain.csproj" />
+  <Project Path="src/BookStore.UserService.Infrastructure/BookStore.UserService.Infrastructure.csproj" />
+</Solution>
