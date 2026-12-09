@@ -4,6 +4,12 @@
     <Project Path="src/ApiGateway/BookStore.ApiGateway/BookStore.ApiGateway.csproj" />
   </Folder>
   <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Billing/">
+    <Project Path="src/Services/Billing/BookStore.BillingService.API/BookStore.BillingService.API.csproj" />
+    <Project Path="src/Services/Billing/BookStore.BillingService.Application/BookStore.BillingService.Application.csproj" />
+    <Project Path="src/Services/Billing/BookStore.BillingService.Domain/BookStore.BillingService.Domain.csproj" />
+    <Project Path="src/Services/Billing/BookStore.BillingService.Infrastructure/BookStore.BillingService.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Services/Books/">
     <Project Path="src/Services/Books/BookStore.BooksService.API/BookStore.BooksService.API.csproj" />
     <Project Path="src/Services/Books/BookStore.BooksService.Application/BookStore.BooksService.Application.csproj" />
