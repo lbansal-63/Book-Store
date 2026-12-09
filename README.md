@@ -8,7 +8,7 @@ src/
 │   └── BookStore.ApiGateway/           (Ocelot API Gateway on http://localhost:5000)
 ├── Services/
 │   ├── User/                           (Clean Architecture: API, Application, Domain, Infrastructure)
-│   ├── Books/                          (Collaborator 1 — http://localhost:5270)
+│   ├── Books/                          (Clean Architecture: API, Application, Domain, Infrastructure — http://localhost:5270)
 │   └── Billing/                        (Collaborator 2 — http://localhost:5272)
 └── Shared/
 tests/
@@ -20,18 +20,23 @@ tests/
 - `/api/billing/{everything}` → `http://localhost:5272/api/billing/{everything}` (**Billing Service**)
 
 ## Run Locally (PostgreSQL + User Secrets)
-1. Configure local secrets for User Service:
+1. Configure local secrets for User Service and Books Service (use the **same** `Jwt:Key` in both):
 ```bash
 dotnet user-secrets --project src/Services/User/BookStore.UserService.API set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=BookStoreUserDb;Username=postgres;Password=YOUR_DB_PASSWORD"
 dotnet user-secrets --project src/Services/User/BookStore.UserService.API set "Jwt:Key" "YOUR_SHARED_JWT_SECRET_MIN_32_CHARS"
 dotnet user-secrets --project src/Services/User/BookStore.UserService.API set "Smtp:Username" "your-email@gmail.com"
 dotnet user-secrets --project src/Services/User/BookStore.UserService.API set "Smtp:Password" "your-gmail-app-password"
 dotnet user-secrets --project src/Services/User/BookStore.UserService.API set "Smtp:FromEmail" "your-email@gmail.com"
+
+dotnet user-secrets --project src/Services/Books/BookStore.BooksService.API set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=BookStoreBookDb;Username=postgres;Password=YOUR_DB_PASSWORD"
+dotnet user-secrets --project src/Services/Books/BookStore.BooksService.API set "Jwt:Key" "YOUR_SHARED_JWT_SECRET_MIN_32_CHARS"
 ```
-2. Open `BookStore.slnx` in Visual Studio and configure **Multiple Startup Projects** (`BookStore.ApiGateway` + `BookStore.UserService.API`), or run from CLI:
+2. Open `BookStore.slnx` in Visual Studio and configure **Multiple Startup Projects** (`BookStore.ApiGateway` + `BookStore.UserService.API` + `BookStore.BooksService.API`), or run from CLI:
 ```bash
 dotnet run --project src/Services/User/BookStore.UserService.API
+dotnet run --project src/Services/Books/BookStore.BooksService.API
 dotnet run --project src/ApiGateway/BookStore.ApiGateway
 ```
 - **User Service Swagger:** `http://localhost:5268/swagger`
-- **Ocelot API Gateway:** `http://localhost:5000/api/user/...`
+- **Books Service Swagger:** `http://localhost:5270/swagger`
+- **Ocelot API Gateway:** `http://localhost:5000/swagger` (`/api/user/...`, `/api/books/...`)
